@@ -4,8 +4,15 @@ Check for emergency signs, point to where it hurts, and find out how soon to see
 
 **[Open the checker](https://symptom-checker-five.vercel.app)**
 
-> [!IMPORTANT]
-> This is a student project, **not medical advice**, and no doctor has reviewed it. It can be wrong or miss something serious. If you're worried, get medical help whatever it says. In an emergency in India, call 112.
+> [!CAUTION]
+> ## This is not medical advice
+> **This is a student project, not a doctor, and no medical professional has reviewed it.** It can be wrong, and it can miss something serious.
+>
+> - **Don't** use it to diagnose yourself or anyone else.
+> - **Don't** start, stop or change any medicine because of it.
+> - **Don't** put off seeing a doctor because of what it says.
+>
+> **In an emergency in India, call 112.** Elsewhere, call your local emergency number.
 
 ![Choosing symptoms: a body map on the left, a searchable list on the right, and the chosen symptoms along the bottom](docs/symptoms.png)
 
@@ -52,6 +59,8 @@ npm run train    # rebuild the model from the data and measure it
 | `tests/` | Checks that emergencies always get "help now" |
 
 If you change a rule, add a test for it, and link the source.
+
+If you reuse this code, keep the warnings, and have a medical professional review it before anyone relies on it.
 
 ## Licence
 

@@ -139,10 +139,17 @@ function drawResult({ level, reasons, conditions }) {
   if (level !== 'now') {
     const chosen = Object.keys(picked).length;
     tag.append(el('div', { className: 'in' }, el('h2', { textContent: conditions.length ? 'Conditions that share these symptoms' : 'No clear match' }),
-      el('p', { textContent: conditions.length ? 'Closest first. This is not a diagnosis: many illnesses share symptoms, and yours may not be listed.' : 'These symptoms don\'t point clearly to any of the 36 conditions this checker knows. That doesn\'t mean nothing is wrong.' }),
+      el('p', { textContent: conditions.length ? 'Closest first. You may have none of these: many illnesses share symptoms, and yours may not be listed.' : 'These symptoms don\'t point clearly to any of the 36 conditions this checker knows. That doesn\'t mean nothing is wrong.' }),
       ...conditions.map((c) => el('div', { className: 'condition' }, el('h3', { textContent: c.name }), el('p', { textContent: c.about }),
         el('p', { className: 'shares', textContent: `Shares ${c.shared.length} of your ${chosen}: ${c.shared.map((i) => name[i].toLowerCase()).join(', ')}.` }), el('p', {}, link(c.link, `Read about it on ${site(c.link)}`))))));
   }
+  // Directly under the advice, except in an emergency, where nothing should come before calling for help.
+  const warning = el('div', { className: 'warn box' }, el('h2', { textContent: 'This is not a diagnosis' }),
+    el('p', { textContent: level === 'now' ? 'This is a student project and can be wrong, but don\'t wait to find out. Get help now.'
+      : 'This is a student project. No medical professional has checked it, and it can be wrong or miss something serious.' }));
+  if (level !== 'now') warning.append(el('p', {}, el('strong', { textContent: 'Don\'t start, stop or change any medicine because of this page. If you\'re worried, see a doctor, whatever it says.' })));
+  warning.setAttribute('role', 'note');
+  if (level === 'now') tag.append(warning); else band.after(warning);
   const again = el('button', { type: 'button', className: 'main', textContent: 'Start again', onclick: () => location.reload() });
   const after = el('div', { className: 'after' }, again);
   if (Object.keys(picked).length) after.prepend(el('button', { type: 'button', className: 'plain', textContent: 'Change symptoms', onclick: () => show('what') }));

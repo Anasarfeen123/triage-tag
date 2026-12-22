@@ -16,6 +16,7 @@
     <a class="brand" href="./">Symptom Checker</a>
     <a class="call" href="tel:112">Emergency? Call 112</a>
   </header>
+  <p class="warn strip" role="note"><strong>Not medical advice.</strong> This is a student project, not a doctor, and it can be wrong.</p>
 
   <main>
     <section id="first" class="step">
@@ -23,6 +24,11 @@
         <h1 tabindex="-1">First, let's rule out an emergency</h1>
         <p class="lead">Is any of this happening right now, to you or the person you're checking for?</p>
         <ul id="signs" class="signs"></ul>
+        <div class="warn box" role="note">
+          <h2>This is not a doctor</h2>
+          <p>A student made this to learn. No medical professional has checked it. It can be wrong, and it can miss something serious.</p>
+          <p><strong>Don't use it to diagnose yourself, to start or stop a medicine, or to put off seeing a doctor.</strong></p>
+        </div>
         <div class="row">
           <button type="button" class="danger" id="yes">Yes, at least one</button>
           <button type="button" class="main" id="none">No, none of these</button>
@@ -83,7 +89,8 @@
   </main>
 
   <footer>
-    <p><strong>This is a student project, not a doctor.</strong> It can be wrong or miss something serious. If you're worried, get medical help whatever it says.</p>
+    <p class="big">Not medical advice. If you're worried, see a doctor, whatever this page says.</p>
+    <p>This is a student project. No medical professional has checked it, and it can be wrong or miss something serious. In an emergency, call <a href="tel:112">112</a>.</p>
     <p>Your answers stay on this device. Nothing is sent or saved. <a href="https://github.com/Anasarfeen123/ClanofCode#how-it-decides">How it decides</a></p>
   </footer>
   <noscript><p class="noscript">This checker needs JavaScript. In an emergency, call 112.</p></noscript>
