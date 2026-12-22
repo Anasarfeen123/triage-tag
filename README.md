@@ -1,48 +1,58 @@
 # Symptom Checker
 
-Point to where it hurts on a body map, say how bad it is, and see which conditions might match.
+Check for emergency signs, point to where it hurts, and find out how soon to see a doctor.
 
-### [Open the app →](https://symptom-checker-five.vercel.app)
+**[Open the checker](https://symptom-checker-five.vercel.app)**
 
 > [!IMPORTANT]
-> This is a student project for learning, **not medical advice**. Its suggestions can be wrong. If you're worried about your health, see a doctor; in an emergency in India, call 112.
+> This is a student project, **not medical advice**, and no doctor has reviewed it. It can be wrong or miss something serious. If you're worried, get medical help whatever it says. In an emergency in India, call 112.
+
+![Choosing symptoms: a body map on the left, a searchable list on the right, and the chosen symptoms along the bottom](docs/symptoms.png)
 
 ## What it does
 
-- **Body map:** choose symptoms by clicking the front or back of a body, or from a list.
-- **Severity:** rate each symptom from 0 to 4.
-- **Two models:** one for sudden (acute) problems and one for long-term (chronic) ones. If you're not sure which you have, say so.
-- **Up to five matches**, each with a confidence score.
-- **Other languages** through Google Translate.
+1. **Rules out an emergency** before asking anything else.
+2. **Asks what's wrong.** Tap the body or search 108 symptoms and background questions. Age, pregnancy and how long it has lasted all count.
+3. **Says how soon to get help:** now, today, in the next few days, or look after it at home. It gives the reason and usually links to the health service page behind it.
+4. **Lists conditions that share those symptoms**, and which ones they share. There are no percentages, because the data can't support them.
 
-## Run it
+Answers never leave the device. There's no server, account or tracking.
 
-You need Python 3.9 or newer.
+## How it decides
 
-```bash
-git clone https://github.com/Anasarfeen123/ClanofCode.git
-cd ClanofCode
-python -m venv venv
-source venv/bin/activate      # Windows: venv\Scripts\activate
-pip install -r requirements.txt
-uvicorn api.index:app --reload
+**How urgent it is** comes from a list of rules in [`public/engine.js`](public/engine.js), based on advice from the [NHS](https://www.nhs.uk) and [WHO](https://www.who.int). For example, chest pain with sweating means "get help now". The rules always win: when one says it's an emergency, no conditions are listed. "Look after it at home" only appears when every symptom is usually mild.
+
+**Which conditions to list** is learned from [`data/symptoms.csv`](data/symptoms.csv), which covers 36 conditions. Each symptom counts for more when few conditions share it.
+
+That data is thin. It has 6,000 rows, but only 376 different cases. Tested on cases it hadn't seen:
+
+| Given | Closest match is right | Right one is in the list |
+|---|---|---|
+| All of a case's symptoms | 70% | 79% |
+| Only three of them | 63% | 79% |
+
+Real people are messier than this data, so expect it to do worse in practice.
+
+## Running it
+
+There's nothing to install. You need Python 3 to serve the page, and Node 22 or newer for the tests.
+
+```
+npm start        # open http://localhost:8000
+npm test
+npm run train    # rebuild the model from the data and measure it
 ```
 
-The API runs at <http://127.0.0.1:8000>, with interactive docs at `/docs`. To run the page and the API together, as on the live site, use the [Vercel CLI](https://vercel.com/docs/cli): `vercel dev`.
-
-## Built with
-
-- **Page:** plain HTML, CSS and JavaScript
-- **API:** Python and FastAPI
-- **Models:** scikit-learn
-- **Hosting:** Vercel
-
-## How it's organised
-
-| Path | What it does |
+| Path | What's there |
 |---|---|
-| `index.html`, `styles/`, `scripts/` | The page, body map and results |
-| `api/index.py` | Receives symptoms and returns predictions |
-| `api/model/train.py` | Trains both models |
-| `api/model/*.joblib` | The trained models |
-| `data/` | The training data |
+| `public/engine.js` | The safety rules and the matching |
+| `public/symptoms.js`, `public/conditions.js` | The wording for every symptom and condition |
+| `public/model.js` | What was learned from the data |
+| `tools/train.mjs` | Learns the model and tests it |
+| `tests/` | Checks that emergencies always get "help now" |
+
+If you change a rule, add a test for it, and link the source.
+
+## Licence
+
+The code is under the [MIT licence](LICENSE). The typeface is Mukta by Ek Type, under the SIL Open Font License.

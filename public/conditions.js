@@ -1,0 +1,43 @@
+// What we say about each condition. `least` is the lowest urgency we'd suggest when it's the closest match.
+const nhs = (p) => `https://www.nhs.uk/conditions/${p}/`;
+const medline = (p) => `https://medlineplus.gov/${p}`;
+const c = (name, about, least, link) => ({ name, about, least, link });
+
+export const CONDITIONS = {
+  vertigo: c('Positional vertigo', 'Short spells of spinning, often set off by moving your head.', 'soon', medline('ency/article/001420.htm')),
+  acne: c('Acne', 'Spots and oily skin, most often on the face, back or chest.', 'home', nhs('acne')),
+  hiv: c('HIV', 'A virus that weakens the immune system. A test is the only way to know, and treatment works well.', 'soon', nhs('hiv-and-aids')),
+  alcoholliver: c('Alcohol-related liver disease', 'Liver damage from drinking too much alcohol.', 'today', nhs('alcohol-related-liver-disease-arld')),
+  allergy: c('Allergy', 'A reaction to something like dust, pollen, food or pets.', 'home', nhs('allergies')),
+  arthritis: c('Arthritis', 'Pain, swelling and stiffness in the joints.', 'soon', nhs('arthritis')),
+  asthma: c('Asthma', 'Narrowed airways that cause wheezing, coughing and breathlessness.', 'soon', nhs('asthma')),
+  neckwear: c('Cervical spondylosis', 'Age-related wear in the neck that can cause pain and stiffness.', 'soon', nhs('cervical-spondylosis')),
+  chickenpox: c('Chickenpox', 'An infection that causes itchy spots. It spreads easily.', 'soon', nhs('chickenpox')),
+  cholestasis: c('Cholestasis', 'Bile not flowing properly from the liver.', 'today', medline('ency/article/000215.htm')),
+  cold: c('Common cold', 'A mild virus in the nose and throat that usually clears by itself.', 'home', nhs('common-cold')),
+  dengue: c('Dengue', 'A virus spread by mosquitoes. A blood test can confirm it.', 'today', 'https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue'),
+  diabetes: c('Diabetes', 'Blood sugar that stays too high. A simple blood test can check for it.', 'soon', nhs('diabetes')),
+  piles: c('Piles', 'Swollen blood vessels in or around the anus.', 'soon', nhs('piles-haemorrhoids')),
+  drug: c('Reaction to a medicine', 'A side effect or allergy to something you have taken.', 'today', medline('drugreactions.html')),
+  fungal: c('Fungal skin infection', 'An itchy skin infection such as ringworm.', 'soon', medline('fungalinfections.html')),
+  gastro: c('Gastroenteritis', 'A stomach bug that causes diarrhoea and vomiting.', 'home', 'https://www.nhs.uk/symptoms/diarrhoea-and-vomiting/'),
+  reflux: c('Acid reflux', 'Stomach acid coming up towards the throat.', 'soon', nhs('heartburn-and-acid-reflux')),
+  hepatitis: c('Viral hepatitis', 'A liver infection. There are several types, and only a blood test can tell them apart.', 'today', nhs('hepatitis')),
+  bp: c('High blood pressure', 'Usually has no symptoms, so the only way to know is to have it measured.', 'soon', nhs('high-blood-pressure')),
+  overthyroid: c('Overactive thyroid', 'A gland in the neck making too much of its hormones.', 'soon', nhs('overactive-thyroid-hyperthyroidism')),
+  lowsugar: c('Low blood sugar', 'Mostly affects people who take medicine for diabetes.', 'today', nhs('low-blood-sugar-hypoglycaemia')),
+  underthyroid: c('Underactive thyroid', 'A gland in the neck making too little of its hormones.', 'soon', nhs('underactive-thyroid-hypothyroidism')),
+  impetigo: c('Impetigo', 'A skin infection with sores and golden crusts. It spreads easily.', 'soon', nhs('impetigo')),
+  jaundice: c('Jaundice', 'Yellow skin or eyes. It is a sign of another problem, often in the liver.', 'today', nhs('jaundice')),
+  malaria: c('Malaria', 'A serious infection spread by mosquitoes. It needs a blood test and prompt treatment.', 'today', 'https://www.who.int/news-room/fact-sheets/detail/malaria'),
+  migraine: c('Migraine', 'A strong headache, often with feeling sick or changes in vision.', 'soon', nhs('migraine')),
+  osteo: c('Osteoarthritis', 'Worn joints that become painful and stiff.', 'soon', nhs('osteoarthritis')),
+  stroke: c('Stroke', 'Blood supply to part of the brain is cut off.', 'now', nhs('stroke')),
+  ulcer: c('Stomach ulcer', 'A sore in the lining of the stomach.', 'soon', nhs('stomach-ulcer')),
+  pneumonia: c('Pneumonia', 'An infection that inflames the lungs.', 'today', nhs('pneumonia')),
+  psoriasis: c('Psoriasis', 'Flaky, scaly patches of skin. It does not spread to others.', 'soon', nhs('psoriasis')),
+  tb: c('Tuberculosis (TB)', 'A lung infection that can be cured with the right medicines. Testing is free in India.', 'today', nhs('tuberculosis-tb')),
+  typhoid: c('Typhoid', 'An infection from unsafe food or water. It needs antibiotics.', 'today', nhs('typhoid-fever')),
+  uti: c('Urinary tract infection', 'An infection of the bladder, kidneys or the tubes between them.', 'soon', nhs('urinary-tract-infections-utis')),
+  veins: c('Varicose veins', 'Swollen, twisted veins, usually in the legs.', 'soon', nhs('varicose-veins')),
+};

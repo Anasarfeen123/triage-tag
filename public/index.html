@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Symptom Checker: how soon should you see a doctor?</title>
+  <meta name="description" content="Check for emergency signs, point to where it hurts, and find out how soon to see a doctor. Private: your answers stay on your device.">
+  <meta name="theme-color" content="#3a1d49">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/mukta-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./">Symptom Checker</a>
+    <a class="call" href="tel:112">Emergency? Call 112</a>
+  </header>
+
+  <main>
+    <section id="first" class="step">
+      <div class="narrow">
+        <h1 tabindex="-1">First, let's rule out an emergency</h1>
+        <p class="lead">Is any of this happening right now, to you or the person you're checking for?</p>
+        <ul id="signs" class="signs"></ul>
+        <div class="row">
+          <button type="button" class="danger" id="yes">Yes, at least one</button>
+          <button type="button" class="main" id="none">No, none of these</button>
+        </div>
+        <p class="crisis">Thinking about ending your life? You can talk to someone now, free, day or night. Call Tele MANAS on <a href="tel:14416">14416</a>, or 112 if you're in danger.</p>
+      </div>
+    </section>
+
+    <section id="who" class="step" hidden>
+      <div class="narrow">
+        <h1 tabindex="-1">Who is this for?</h1>
+        <fieldset id="age"><legend>Age</legend>
+          <label><input type="radio" name="age" value="baby"><span>Under 1</span></label>
+          <label><input type="radio" name="age" value="small"><span>1 to 4</span></label>
+          <label><input type="radio" name="age" value="child"><span>5 to 15</span></label>
+          <label><input type="radio" name="age" value="adult"><span>16 to 64</span></label>
+          <label><input type="radio" name="age" value="older"><span>65 or over</span></label>
+        </fieldset>
+        <fieldset id="long"><legend>How long has this been going on?</legend>
+          <label><input type="radio" name="days" value="0"><span>Less than 3 days</span></label>
+          <label><input type="radio" name="days" value="3"><span>3 to 6 days</span></label>
+          <label><input type="radio" name="days" value="7"><span>1 to 3 weeks</span></label>
+          <label><input type="radio" name="days" value="21"><span>More than 3 weeks</span></label>
+        </fieldset>
+        <fieldset id="preg"><legend>Pregnant?</legend>
+          <label><input type="radio" name="pregnant" value="" checked><span>No</span></label>
+          <label><input type="radio" name="pregnant" value="1"><span>Yes, or might be</span></label>
+        </fieldset>
+        <p class="problem" id="whoproblem" role="alert"></p>
+        <div class="row"><button type="button" class="plain" data-go="first">Back</button><button type="button" class="main" id="towhat">Next: symptoms</button></div>
+      </div>
+    </section>
+
+    <section id="what" class="step what" hidden>
+      <div class="figure">
+        <h1 tabindex="-1">What's wrong?</h1>
+        <p>Tap the body, or search by name.</p>
+        <div class="turn" role="group" aria-label="Side of the body">
+          <button type="button" id="front" aria-pressed="true">Front</button><button type="button" id="rear" aria-pressed="false">Back</button>
+        </div>
+        <svg id="body" viewBox="0 0 260 520" role="group" aria-label="Body map"></svg>
+      </div>
+      <div class="pick">
+        <label class="search" for="find">Search symptoms</label>
+        <input id="find" type="search" autocomplete="off" placeholder="Fever, cough, rash...">
+        <div id="areas" class="areas" role="group" aria-label="Areas"></div>
+        <h2 id="areaname"></h2>
+        <div id="list" class="list"></div>
+      </div>
+      <div class="tray">
+        <div id="chosen" class="chosen" aria-live="polite"></div>
+        <p class="problem" id="whatproblem" role="alert"></p>
+        <div class="row"><button type="button" class="plain" data-go="who">Back</button><button type="button" class="main" id="check">See what to do</button></div>
+      </div>
+    </section>
+
+    <section id="result" class="step" hidden><div class="narrow" id="tag"></div></section>
+  </main>
+
+  <footer>
+    <p><strong>This is a student project, not a doctor.</strong> It can be wrong or miss something serious. If you're worried, get medical help whatever it says.</p>
+    <p>Your answers stay on this device. Nothing is sent or saved. <a href="https://github.com/Anasarfeen123/ClanofCode#how-it-decides">How it decides</a></p>
+  </footer>
+  <noscript><p class="noscript">This checker needs JavaScript. In an emergency, call 112.</p></noscript>
+</body>
+</html>
