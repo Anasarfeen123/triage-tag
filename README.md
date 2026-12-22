@@ -1,6 +1,6 @@
-# Symptom Checker
+# Triage Tag
 
-Check for emergency signs, point to where it hurts, and find out how soon to see a doctor.
+A symptom checker that looks for emergency signs, lets you point to where it hurts, and says how soon to see a doctor.
 
 **[Open the checker](https://symptom-checker-five.vercel.app)**
 
@@ -14,7 +14,7 @@ Check for emergency signs, point to where it hurts, and find out how soon to see
 >
 > **In an emergency in India, call 112.** Elsewhere, call your local emergency number.
 
-![Choosing symptoms: a body map on the left, a searchable list on the right, and the chosen symptoms along the bottom](docs/symptoms.png)
+![Choosing symptoms: a triage tag on the left fills in with the answers, beside a labelled body map and a list of symptoms](docs/symptoms.png)
 
 ## What it does
 
@@ -62,6 +62,10 @@ If you change a rule, add a test for it, and link the source.
 
 If you reuse this code, keep the warnings, and have a medical professional review it before anyone relies on it.
 
+## Who made it
+
+Triage Tag was made by team Clan of Code.
+
 ## Licence
 
-The code is under the [MIT licence](LICENSE). The typeface is Mukta by Ek Type, under the SIL Open Font License.
+The code is under the [MIT licence](LICENSE). The typeface is Mukta by Ek Type, under the SIL Open Font License. The icons are from [Tabler](https://tabler.io/icons), under the MIT licence.

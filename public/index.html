@@ -3,96 +3,130 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Symptom Checker: how soon should you see a doctor?</title>
-  <meta name="description" content="Check for emergency signs, point to where it hurts, and find out how soon to see a doctor. Private: your answers stay on your device.">
-  <meta name="theme-color" content="#3a1d49">
+  <title>Triage Tag: how soon should you see a doctor?</title>
+  <meta name="description" content="Check for emergency signs, point to where it hurts, and find out how soon to see a doctor. Not medical advice. Your answers stay on your device.">
+  <meta name="theme-color" content="#2b1240">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/mukta-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/mukta-800.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <script type="module" src="app.js"></script>
 </head>
-<body>
+<body data-step="first">
+  <p class="strip" role="note"><strong>Not medical advice.</strong> This is a student project, not a doctor, and it can be wrong.</p>
   <header class="top">
-    <a class="brand" href="./">Symptom Checker</a>
-    <a class="call" href="tel:112">Emergency? Call 112</a>
+    <a class="brand" href="./">Triage Tag</a>
+    <a class="call" href="tel:112"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span><span class="long">Emergency? </span>Call 112</span></a>
   </header>
-  <p class="warn strip" role="note"><strong>Not medical advice.</strong> This is a student project, not a doctor, and it can be wrong.</p>
 
   <main>
-    <section id="first" class="step">
-      <div class="narrow">
-        <h1 tabindex="-1">First, let's rule out an emergency</h1>
-        <p class="lead">Is any of this happening right now, to you or the person you're checking for?</p>
-        <ul id="signs" class="signs"></ul>
-        <div class="warn box" role="note">
-          <h2>This is not a doctor</h2>
-          <p>A student made this to learn. No medical professional has checked it. It can be wrong, and it can miss something serious.</p>
-          <p><strong>Don't use it to diagnose yourself, to start or stop a medicine, or to put off seeing a doctor.</strong></p>
-        </div>
-        <div class="row">
-          <button type="button" class="danger" id="yes">Yes, at least one</button>
-          <button type="button" class="main" id="none">No, none of these</button>
-        </div>
-        <p class="crisis">Thinking about ending your life? You can talk to someone now, free, day or night. Call Tele MANAS on <a href="tel:14416">14416</a>, or 112 if you're in danger.</p>
+    <aside class="side" aria-label="Your answers so far">
+      <div class="tag" id="tag">
+        <div class="hole" aria-hidden="true"></div>
+        <dl class="facts">
+          <div><dt>Age</dt><dd id="t-age"></dd></div>
+          <div><dt>Going on for</dt><dd id="t-days"></dd></div>
+          <div id="t-pregrow" hidden><dt>Pregnant</dt><dd>Yes, or might be</dd></div>
+          <div class="wide"><dt>Symptoms</dt><dd><ul id="t-list"></ul></dd></div>
+        </dl>
+        <ol class="strips" id="strips">
+          <li data-level="now">Emergency</li>
+          <li data-level="today">Doctor today</li>
+          <li data-level="soon">Doctor in a few days</li>
+          <li data-level="home">Home care</li>
+        </ol>
       </div>
-    </section>
+    </aside>
 
-    <section id="who" class="step" hidden>
-      <div class="narrow">
+    <div class="stage">
+      <section id="first" class="step">
+        <h1 tabindex="-1">Is any of this happening right now?</h1>
+        <p class="lead">To you, or to the person you're checking for. Tap one to see what to do.</p>
+        <div id="signs" class="signs"></div>
+        <div class="notdoctor" role="note">
+          <h2>This is not a doctor</h2>
+          <p>A student team made this to learn. No medical professional has checked it. It can be wrong, and it can miss something serious. <strong>Don't use it to diagnose yourself, to start or stop a medicine, or to put off seeing a doctor.</strong></p>
+        </div>
+        <button type="button" class="main big" id="none">None of these, continue</button>
+        <p class="crisis">Thinking about ending your life? Talk to someone now, free, day or night. Call Tele MANAS on <a href="tel:14416">14416</a>, or 112 if you're in danger.</p>
+      </section>
+
+      <section id="who" class="step" hidden>
+        <button type="button" class="back" data-go="first"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg>Emergency signs</button>
         <h1 tabindex="-1">Who is this for?</h1>
-        <fieldset id="age"><legend>Age</legend>
-          <label><input type="radio" name="age" value="baby"><span>Under 1</span></label>
-          <label><input type="radio" name="age" value="small"><span>1 to 4</span></label>
-          <label><input type="radio" name="age" value="child"><span>5 to 15</span></label>
-          <label><input type="radio" name="age" value="adult"><span>16 to 64</span></label>
-          <label><input type="radio" name="age" value="older"><span>65 or over</span></label>
+        <fieldset class="tiles five" id="age"><legend>Age</legend>
+          <label><input type="radio" name="age" value="baby"><span><b>Under 1</b>Baby</span></label>
+          <label><input type="radio" name="age" value="small"><span><b>1 to 4</b>Small child</span></label>
+          <label><input type="radio" name="age" value="child"><span><b>5 to 15</b>Child</span></label>
+          <label><input type="radio" name="age" value="adult"><span><b>16 to 64</b>Adult</span></label>
+          <label><input type="radio" name="age" value="older"><span><b>65+</b>Older adult</span></label>
         </fieldset>
-        <fieldset id="long"><legend>How long has this been going on?</legend>
-          <label><input type="radio" name="days" value="0"><span>Less than 3 days</span></label>
-          <label><input type="radio" name="days" value="3"><span>3 to 6 days</span></label>
-          <label><input type="radio" name="days" value="7"><span>1 to 3 weeks</span></label>
-          <label><input type="radio" name="days" value="21"><span>More than 3 weeks</span></label>
+        <fieldset class="tiles" id="preg" hidden><legend>Pregnant?</legend>
+          <label><input type="radio" name="pregnant" value="" checked><span><b>No</b></span></label>
+          <label><input type="radio" name="pregnant" value="1"><span><b>Yes, or might be</b></span></label>
         </fieldset>
-        <fieldset id="preg"><legend>Pregnant?</legend>
-          <label><input type="radio" name="pregnant" value="" checked><span>No</span></label>
-          <label><input type="radio" name="pregnant" value="1"><span>Yes, or might be</span></label>
+        <fieldset class="tiles time" id="long"><legend>How long has it been going on?</legend>
+          <label><input type="radio" name="days" value="0"><span><b>Under 3 days</b></span></label>
+          <label><input type="radio" name="days" value="3"><span><b>3 to 6 days</b></span></label>
+          <label><input type="radio" name="days" value="7"><span><b>1 to 3 weeks</b></span></label>
+          <label><input type="radio" name="days" value="21"><span><b>Over 3 weeks</b></span></label>
         </fieldset>
         <p class="problem" id="whoproblem" role="alert"></p>
-        <div class="row"><button type="button" class="plain" data-go="first">Back</button><button type="button" class="main" id="towhat">Next: symptoms</button></div>
-      </div>
-    </section>
+        <button type="button" class="main big" id="towhat">Next: symptoms</button>
+      </section>
 
-    <section id="what" class="step what" hidden>
-      <div class="figure">
+      <section id="what" class="step" hidden>
+        <button type="button" class="back" data-go="who"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg>Age and time</button>
         <h1 tabindex="-1">What's wrong?</h1>
-        <p>Tap the body, or search by name.</p>
-        <div class="turn" role="group" aria-label="Side of the body">
-          <button type="button" id="front" aria-pressed="true">Front</button><button type="button" id="rear" aria-pressed="false">Back</button>
+        <div class="find">
+          <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+          <input id="find" type="search" autocomplete="off" placeholder="Search: fever, cough, rash" aria-label="Search symptoms">
         </div>
-        <svg id="body" viewBox="0 0 260 520" role="group" aria-label="Body map"></svg>
-      </div>
-      <div class="pick">
-        <label class="search" for="find">Search symptoms</label>
-        <input id="find" type="search" autocomplete="off" placeholder="Fever, cough, rash...">
-        <div id="areas" class="areas" role="group" aria-label="Areas"></div>
-        <h2 id="areaname"></h2>
-        <div id="list" class="list"></div>
-      </div>
-      <div class="tray">
-        <div id="chosen" class="chosen" aria-live="polite"></div>
-        <p class="problem" id="whatproblem" role="alert"></p>
-        <div class="row"><button type="button" class="plain" data-go="who">Back</button><button type="button" class="main" id="check">See what to do</button></div>
-      </div>
-    </section>
+        <div class="choose">
+          <div class="figure">
+            <svg id="body" role="group" aria-label="Body map. Choose where it hurts."></svg>
+            <button type="button" id="flip" class="flip"><svg class="icon" aria-hidden="true"><use href="#i-rotate"/></svg><span>Show the back</span></button>
+          </div>
+          <div class="pick">
+            <div id="other" class="other" role="group" aria-label="Other groups"></div>
+            <div id="list" class="list" aria-live="polite"></div>
+          </div>
+        </div>
+        <div class="tray">
+          <div id="chosen" class="chosen"></div>
+          <p class="problem" id="whatproblem" role="alert"></p>
+          <button type="button" class="main big" id="check">See what to do</button>
+        </div>
+      </section>
 
-    <section id="result" class="step" hidden><div class="narrow" id="tag"></div></section>
+      <section id="result" class="step" hidden></section>
+    </div>
   </main>
 
   <footer>
-    <p class="big">Not medical advice. If you're worried, see a doctor, whatever this page says.</p>
+    <p class="loud">Not medical advice. If you're worried, see a doctor, whatever this page says.</p>
     <p>This is a student project. No medical professional has checked it, and it can be wrong or miss something serious. In an emergency, call <a href="tel:112">112</a>.</p>
-    <p>Your answers stay on this device. Nothing is sent or saved. <a href="https://github.com/Anasarfeen123/ClanofCode#how-it-decides">How it decides</a></p>
+    <p>Your answers stay on this device. Nothing is sent or saved. <a href="https://github.com/Anasarfeen123/triage-tag#how-it-decides">How it decides</a></p>
+    <p>Made by team Clan of Code.</p>
   </footer>
-  <noscript><p class="noscript">This checker needs JavaScript. In an emergency, call 112.</p></noscript>
+  <noscript><p class="problem">This checker needs JavaScript. In an emergency, call 112.</p></noscript>
+<!-- Icons: Tabler, MIT licence -->
+<svg hidden xmlns="http://www.w3.org/2000/svg">
+<symbol id="i-heartbeat" viewBox="0 0 24 24"><path d="M19.5 13.572l-7.5 7.428l-2.896 -2.868m-6.117 -8.104a5 5 0 0 1 9.013 -3.022a5 5 0 1 1 7.5 6.572" /><path d="M3 13h2l2 3l2 -6l1 3h3" /></symbol>
+<symbol id="i-lungs" viewBox="0 0 24 24"><path d="M6.081 20c1.612 0 2.919 -1.335 2.919 -2.98v-9.763c0 -.694 -.552 -1.257 -1.232 -1.257c-.205 0 -.405 .052 -.584 .15l-.13 .083c-1.46 1.059 -2.432 2.647 -3.404 5.824c-.42 1.37 -.636 2.962 -.648 4.775c-.012 1.675 1.261 3.054 2.877 3.161l.203 .007" /><path d="M17.92 20c-1.613 0 -2.92 -1.335 -2.92 -2.98v-9.763c0 -.694 .552 -1.257 1.233 -1.257c.204 0 .405 .052 .584 .15l.13 .083c1.46 1.059 2.432 2.647 3.405 5.824c.42 1.37 .636 2.962 .648 4.775c.012 1.675 -1.261 3.054 -2.878 3.161l-.202 .007" /><path d="M9 12a3 3 0 0 0 3 -3a3 3 0 0 0 3 3" /><path d="M12 4v5" /></symbol>
+<symbol id="i-mood-sad" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" /><path d="M9 10l.01 0" /><path d="M15 10l.01 0" /><path d="M9.5 15.25a3.5 3.5 0 0 1 5 0" /></symbol>
+<symbol id="i-zzz" viewBox="0 0 24 24"><path d="M4 12h6l-6 8h6" /><path d="M14 4h6l-6 8h6" /></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3l0 7l6 0l-8 11l0 -7l-6 0l8 -11" /></symbol>
+<symbol id="i-droplet" viewBox="0 0 24 24"><path d="M7.502 19.423c2.602 2.105 6.395 2.105 8.996 0c2.602 -2.105 3.262 -5.708 1.566 -8.546l-4.89 -7.26c-.42 -.625 -1.287 -.803 -1.936 -.397a1.376 1.376 0 0 0 -.41 .397l-4.893 7.26c-1.695 2.838 -1.035 6.441 1.567 8.546" /></symbol>
+<symbol id="i-alert-circle" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0" /><path d="M12 8v4" /><path d="M12 16h.01" /></symbol>
+<symbol id="i-thermometer" viewBox="0 0 24 24"><path d="M19 5a2.828 2.828 0 0 1 0 4l-8 8h-4v-4l8 -8a2.828 2.828 0 0 1 4 0" /><path d="M16 7l-1.5 -1.5" /><path d="M13 10l-1.5 -1.5" /><path d="M10 13l-1.5 -1.5" /><path d="M7 17l-3 3" /></symbol>
+<symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 10.941c2.333 -3.308 .167 -7.823 -1 -8.941c0 3.395 -2.235 5.299 -3.667 6.706c-1.43 1.408 -2.333 3.294 -2.333 5.588c0 3.704 3.134 6.706 7 6.706c3.866 0 7 -3.002 7 -6.706c0 -1.712 -1.232 -4.403 -2.333 -5.588c-2.084 3.353 -3.257 3.353 -4.667 2.235" /></symbol>
+<symbol id="i-baby-carriage" viewBox="0 0 24 24"><path d="M6 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /><path d="M16 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /><path d="M2 5h2.5l1.632 4.897a6 6 0 0 0 5.693 4.103h2.675a5.5 5.5 0 0 0 0 -11h-.5v6" /><path d="M6 9h14" /><path d="M9 17l1 -3" /><path d="M16 14l1 3" /></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a16 16 0 0 1 -15 -15a2 2 0 0 1 2 -2" /></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" /><path d="M21 21l-6 -6" /></symbol>
+<symbol id="i-printer" viewBox="0 0 24 24"><path d="M17 17h2a2 2 0 0 0 2 -2v-4a2 2 0 0 0 -2 -2h-14a2 2 0 0 0 -2 2v4a2 2 0 0 0 2 2h2" /><path d="M17 9v-4a2 2 0 0 0 -2 -2h-6a2 2 0 0 0 -2 2v4" /><path d="M7 15a2 2 0 0 1 2 -2h6a2 2 0 0 1 2 2v4a2 2 0 0 1 -2 2h-6a2 2 0 0 1 -2 -2l0 -4" /></symbol>
+<symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M5 12l14 0" /><path d="M5 12l6 6" /><path d="M5 12l6 -6" /></symbol>
+<symbol id="i-rotate" viewBox="0 0 24 24"><path d="M19.95 11a8 8 0 1 0 -.5 4m.5 5v-5h-5" /></symbol>
+</svg>
 </body>
 </html>

@@ -1,5 +1,5 @@
 {
-  "name": "symptom-checker",
+  "name": "triage-tag",
   "private": true,
   "type": "module",
   "license": "MIT",
