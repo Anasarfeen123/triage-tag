@@ -1,98 +1,48 @@
-# 🏥 Symptom Checker - AI Health Analysis
+# Symptom Checker
 
-An interactive, AI-powered web application that helps users identify potential health conditions based on their symptoms. Users can select symptoms through an intuitive visual body map or list, and the system provides potential diagnoses with confidence scores using machine learning models.
+Point to where it hurts on a body map, say how bad it is, and see which conditions might match.
 
-## ✨ Features
+### [Open the app →](https://symptom-checker-five.vercel.app)
 
-* **Interactive Body Map**: Select symptoms visually by clicking on body parts (Front & Back views).
-* **AI-Powered Diagnosis**: Uses Scikit-learn machine learning models to predict diseases.
-* **Acute vs. Chronic Analysis**: Differentiates between sudden (acute) and long-term (chronic) conditions.
-* **Confidence Scores**: Displays the probability match for each potential diagnosis.
-* **Responsive Design**: Modern, glass-morphism UI that works on desktop and mobile.
-* **Multi-Language Support**: Integrated Google Translate for accessibility.
+> [!IMPORTANT]
+> This is a student project for learning, **not medical advice**. Its suggestions can be wrong. If you're worried about your health, see a doctor; in an emergency in India, call 112.
 
-## 🛠️ Tech Stack
+## What it does
 
-### Frontend
-* HTML5, CSS3 (Custom Variables, Flexbox/Grid)
-* JavaScript (Vanilla ES6+)
-* Boxicons (UI Icons)
+- **Body map:** choose symptoms by clicking the front or back of a body, or from a list.
+- **Severity:** rate each symptom from 0 to 4.
+- **Two models:** one for sudden (acute) problems and one for long-term (chronic) ones. If you're not sure which you have, say so.
+- **Up to five matches**, each with a confidence score.
+- **Other languages** through Google Translate.
 
-### Backend
-* Python 3.x
-* FastAPI
-* Scikit-learn
-* Joblib
-* Pandas, NumPy
+## Run it
 
-### Deployment
-* Vercel (Frontend & Serverless Python Functions)
+You need Python 3.9 or newer.
 
-## 📂 Project Structure
-
-```
-ClanofCode/
-├── api/
-│   ├── model/
-│   └── index.py
-├── assets/
-├── scripts/
-│   ├── api.js
-│   ├── ui.js
-│   ├── symptoms.js
-│   ├── state.js
-│   └── main.js
-├── styles/
-├── index.html
-├── requirements.txt
-└── vercel.json
-```
-
-## 🚀 Getting Started
-
-### Prerequisites
-* Python 3.9+
-* pip
-* VS Code (recommended)
-
-### Clone & Setup
 ```bash
+git clone https://github.com/Anasarfeen123/ClanofCode.git
 cd ClanofCode
-```
-
-### Install Backend Dependencies
-```bash
 python -m venv venv
-source venv/bin/activate  # Windows: venv\Scripts\activate
+source venv/bin/activate      # Windows: venv\Scripts\activate
 pip install -r requirements.txt
-```
-
-### Run Backend
-```bash
 uvicorn api.index:app --reload
 ```
 
-Backend runs at http://127.0.0.1:8000
+The API runs at <http://127.0.0.1:8000>, with interactive docs at `/docs`. To run the page and the API together, as on the live site, use the [Vercel CLI](https://vercel.com/docs/cli): `vercel dev`.
 
-### Run Frontend
-Open `index.html` directly or use Live Server.
+## Built with
 
-## 🌐 Deployment (Vercel)
+- **Page:** plain HTML, CSS and JavaScript
+- **API:** Python and FastAPI
+- **Models:** scikit-learn
+- **Hosting:** Vercel
 
-1. Push project to GitHub
-2. Import repository in Vercel
-3. Deploy
+## How it's organised
 
-The `vercel.json` file handles routing to `/api/predict`.
-
-## 🧠 Machine Learning Details
-
-Two models are used:
-* **Acute Model** – Short-term conditions
-* **Chronic Model** – Long-term conditions
-
-Model selection is based on symptom duration.
-
-## ⚠️ Disclaimer
-
-This tool is for educational purposes only and does not provide medical advice.
+| Path | What it does |
+|---|---|
+| `index.html`, `styles/`, `scripts/` | The page, body map and results |
+| `api/index.py` | Receives symptoms and returns predictions |
+| `api/model/train.py` | Trains both models |
+| `api/model/*.joblib` | The trained models |
+| `data/` | The training data |
