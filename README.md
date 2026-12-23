@@ -1,8 +1,14 @@
+<div align="center">
+
 # Triage Tag
 
 A symptom checker that looks for emergency signs, lets you point to where it hurts, and says how soon to see a doctor.
 
-**[Open the checker](https://symptom-checker-five.vercel.app)**
+[![Open the checker](https://img.shields.io/badge/Open%20the%20checker-a84b00?style=for-the-badge)](https://symptom-checker-five.vercel.app)
+
+[![Tests](https://github.com/Anasarfeen123/triage-tag/actions/workflows/test.yml/badge.svg)](https://github.com/Anasarfeen123/triage-tag/actions/workflows/test.yml) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-59636e)](LICENSE)
+
+</div>
 
 > [!CAUTION]
 > ## This is not medical advice
